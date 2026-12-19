@@ -1,0 +1,88 @@
+/* Nusantara Ring Runner — page shell.
+   The whole game is drawn on one Canvas2D surface; this stylesheet only
+   centres that surface, paints a deep-sea backdrop around it, and keeps the
+   canvas crisp and letterboxed at any window size. No web fonts, no images,
+   no network requests: everything the player sees is procedural. */
+
+:root {
+  color-scheme: dark;
+  --sea-deep: #06283d;
+  --sea-mid: #0a3a56;
+  --ink: #eaf6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, #14506e 0%, var(--sea-mid) 42%, var(--sea-deep) 100%);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+canvas#game {
+  display: block;
+  /* Letterbox: fit the 16:9 stage inside the viewport, whichever side binds. */
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: #79b7d9;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+canvas#game:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+#fallback {
+  max-width: 34rem;
+  padding: 2rem;
+  text-align: center;
+  line-height: 1.55;
+}
+
+#fallback h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+}
+
+.noscript {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 1rem 1.4rem;
+  border-radius: 0.8rem;
+  background: rgba(4, 32, 48, 0.88);
+  font-size: 1.05rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  canvas#game {
+    box-shadow: none;
+  }
+}
